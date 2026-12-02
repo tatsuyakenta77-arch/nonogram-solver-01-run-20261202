@@ -31,7 +31,7 @@
 // Only Node built-ins are used; nothing is read outside /input, /output
 // and this program's own directory, and nothing is read from the network.
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const UNKNOWN = 0;
@@ -628,5 +628,7 @@ for (const id of ids) {
     out.push(row);
   }
   mkdirSync(join(O, id), { recursive: true });
-  writeFileSync(join(O, id, 'solution.txt'), out.join('\n') + '\n', { mode: 0o644 });
+  const dest = join(O, id, 'solution.txt');
+  writeFileSync(dest, out.join('\n') + '\n');
+  chmodSync(dest, 0o644);
 }
