@@ -628,5 +628,5 @@ for (const id of ids) {
     out.push(row);
   }
   mkdirSync(join(O, id), { recursive: true });
-  writeFileSync(join(O, id, 'solution.txt'), out.join('\n') + '\n');
+  writeFileSync(join(O, id, 'solution.txt'), out.join('\n') + '\n', { mode: 0o644 });
 }
