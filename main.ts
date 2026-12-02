@@ -45,8 +45,8 @@ const COUNT_CAP = 4096;
 /** Deterministic search-node cap per puzzle. */
 const MAX_NODES_PER_PUZZLE = 40000;
 /** Deterministic line-solve cap per puzzle and for the whole run. */
-const MAX_SOLVES_PER_PUZZLE = 300000;
-const MAX_SOLVES_TOTAL = 1200000;
+const MAX_SOLVES_PER_PUZZLE = 200000;
+const MAX_SOLVES_TOTAL = 750000;
 /** Probe only at shallow search depths (root and just below it). */
 const PROBE_MAX_DEPTH = 3;
 /** Deterministic probe-trial cap per puzzle. */
